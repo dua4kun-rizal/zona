@@ -1,0 +1,3207 @@
+{
+  "brand": "jiwa",
+  "categories": [
+    {
+      "id": "cat-bloomingholidayseries",
+      "name": "Blooming Holiday Series",
+      "kind": "item",
+      "items": [
+        "jasmineinfusedmilktea1l",
+        "combospicybulgogijasmineseries",
+        "jasmineinfusedlatte1l",
+        "jasmineinfusedmilktea",
+        "jasmineinfusedlatte"
+      ]
+    },
+    {
+      "id": "cat-janjijiwaxchefrayjanson",
+      "name": "Janji Jiwa x Chef Ray Janson",
+      "kind": "item",
+      "items": [
+        "atwistofjapantoastdrinkcombo",
+        "doubletwistofjapantoast",
+        "gomachickentoast",
+        "menchibeefkatsutoast"
+      ]
+    },
+    {
+      "id": "cat-specialoffers",
+      "name": "Special Offers",
+      "kind": "item",
+      "items": [
+        "spreadtoastcombo"
+      ]
+    },
+    {
+      "id": "cat-combohemat",
+      "name": "Combo Hemat",
+      "kind": "item",
+      "items": [
+        "jiwatoastncoffeecombo",
+        "jiwatoastnnoncoffeecombo",
+        "b1g1largesahabatseries"
+      ]
+    },
+    {
+      "id": "cat-kiddospick",
+      "name": "Kiddos' Pick",
+      "kind": "item",
+      "items": [
+        "babyroyalemilo",
+        "babyclassicchocolate"
+      ]
+    },
+    {
+      "id": "cat-coffee",
+      "name": "Coffee",
+      "kind": "item",
+      "items": [
+        "americano",
+        "signaturekopisusu",
+        "caramelmacchiato",
+        "iceddoubleshakenespresso",
+        "lattex",
+        "mocha",
+        "milomochamacchiato",
+        "latte",
+        "vanillalatte",
+        "hazelnutlatte",
+        "caramellatte"
+      ]
+    },
+    {
+      "id": "cat-sahabatseries",
+      "name": "Sahabat Series",
+      "kind": "item",
+      "items": [
+        "sahabatlatte",
+        "sahabatvanillalatte",
+        "sahabatcaramellatte",
+        "sahabathazelnutlatte"
+      ]
+    },
+    {
+      "id": "cat-flavoredamericano",
+      "name": "Flavored Americano",
+      "kind": "item",
+      "items": [
+        "mangoamericano",
+        "montblanc",
+        "pearshakenamericano",
+        "blackforestamericano",
+        "berrybrew"
+      ]
+    },
+    {
+      "id": "cat-teabased",
+      "name": "Tea-Based",
+      "kind": "item",
+      "items": [
+        "lycheeteawithcocojelly",
+        "peachteawithcocojelly",
+        "earlgreytea",
+        "thaimilktea",
+        "lemonteawithcocojelly",
+        "earlgreymilktea"
+      ]
+    },
+    {
+      "id": "cat-noncoffee",
+      "name": "Non-Coffee",
+      "kind": "item",
+      "items": [
+        "ubematcha",
+        "ubecoconutcloud",
+        "matchalatte",
+        "hazelnutchoco",
+        "classicchocolate",
+        "royalemilo",
+        "milomacchiato",
+        "creamyberrypop"
+      ]
+    },
+    {
+      "id": "cat-litetoast",
+      "name": "Lite Toast",
+      "kind": "item",
+      "items": [
+        "beefteriyakilitetoast",
+        "blackpepperbeeflitetoast"
+      ]
+    },
+    {
+      "id": "cat-jiwatoast",
+      "name": "Jiwa Toast",
+      "kind": "item",
+      "items": [
+        "eggncheese",
+        "creamyeggtruffle",
+        "crispychickenmentai",
+        "cheezycrispychickenmentai",
+        "ultimatecheesybeef",
+        "smokedbeefncheese",
+        "spicybulgogi",
+        "beeftrufflemayo",
+        "crispyspicychicken",
+        "spicybuldakchicken",
+        "honeygochujangchicken",
+        "saltedeggchickenlitetoast",
+        "saltedeggchickentoast",
+        "crunchychoco",
+        "plaintoastwithkayaspread",
+        "plaintoastwithnastarspread",
+        "plaintoastwithblueberryspread",
+        "plaintoastwithstrawberryspread",
+        "plaintoastwithchococrunchyspread",
+        "plaintoastwithpeanutbutterspread"
+      ]
+    },
+    {
+      "id": "cat-bites",
+      "name": "Bites",
+      "kind": "item",
+      "items": [
+        "frenchfries",
+        "crispychickennugget",
+        "waliktofufritters",
+        "sundanesecireng",
+        "fusionsnackplatternugget",
+        "fusionsnackplatterpop",
+        "savorysnackplatter"
+      ]
+    },
+    {
+      "id": "cat-readytodrink",
+      "name": "Ready to Drink",
+      "kind": "item",
+      "items": [
+        "mineralwater"
+      ]
+    },
+    {
+      "id": "cat-bottled",
+      "name": "Bottled",
+      "kind": "item",
+      "items": [
+        "signaturekopisusu1l",
+        "sahabatlatte1l",
+        "caramellatte1l",
+        "sahabatcaramellatte1l",
+        "hazelnutlatte1l",
+        "americano1l",
+        "hazelnutchoco1l",
+        "classicchocolate1l",
+        "mangoamericano1l",
+        "latte1l",
+        "vanillalatte1l",
+        "sahabathazelnutlatte1l"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "key": "jasmineinfusedmilktea1l",
+      "id": "5493",
+      "code": "5493",
+      "name": "Jasmine Infused Milk Tea 1L",
+      "category": "Blooming Holiday Series",
+      "outletPrice": 115000,
+      "normalPrice": 115000,
+      "price": 115000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026001009%201794214726442.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Jasmine Infused Milk Tea 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "combospicybulgogijasmineseries",
+      "id": "5494",
+      "code": "5494",
+      "name": "Combo Spicy Bulgogi & Jasmine Series",
+      "category": "Blooming Holiday Series",
+      "outletPrice": 62000,
+      "normalPrice": 62000,
+      "price": 62000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026001011%201794215617522.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Combo Spicy Bulgogi & Jasmine Serie",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "jasmineinfusedlatte1l",
+      "id": "5492",
+      "code": "5492",
+      "name": "Jasmine Infused Latte 1L",
+      "category": "Blooming Holiday Series",
+      "outletPrice": 125000,
+      "normalPrice": 125000,
+      "price": 125000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026001009%201794214726442.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Jasmine Infused Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "jasmineinfusedmilktea",
+      "id": "2995",
+      "code": "2995",
+      "name": "Jasmine Infused Milk Tea",
+      "category": "Blooming Holiday Series",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/BloomingSeriesJasmineInfusedMilkTea_1794198764656.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A unique blend of Indonesian tea and jasmine-infused milk sensation, with a touch of authentic aren sweetness and creamy oat notes. ",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "jasmineinfusedlatte",
+      "id": "2994",
+      "code": "2994",
+      "name": "Jasmine  Infused  Latte",
+      "category": "Blooming Holiday Series",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/BloomingSeriesJasmineInfusedLatte_1794198250011.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "An aromatic coffee experience with a smooth mix of jasmine-infused milk, coffee, and authentic aren sweetness. ",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "atwistofjapantoastdrinkcombo",
+      "id": "5449",
+      "code": "5449",
+      "name": "A Twist Of Japan Toast + Drink Combo",
+      "category": "Janji Jiwa x Chef Ray Janson",
+      "outletPrice": 53000,
+      "normalPrice": 53000,
+      "price": 53000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026000904%201790041783474.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "A Twist Of Japan Toast + Drink Combo",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "doubletwistofjapantoast",
+      "id": "5443",
+      "code": "5443",
+      "name": "Double Twist Of Japan Toast",
+      "category": "Janji Jiwa x Chef Ray Janson",
+      "outletPrice": 74000,
+      "normalPrice": 74000,
+      "price": 74000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026000903%201790041429080.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Double Twist Of Japan Toast",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "gomachickentoast",
+      "id": "2988",
+      "code": "2988",
+      "name": "Goma Chicken Toast",
+      "category": "Janji Jiwa x Chef Ray Janson",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JanjiJiwaxRayJansonGomaChickenToast_1789627791869.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread layered with Japanese-inspired fillings of crispy spicy chicken, fresh cabbage, creamy mayonnaise, nutty sesame dressing, and fragrant fried garlic.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "menchibeefkatsutoast",
+      "id": "2989",
+      "code": "2989",
+      "name": "Menchi Beef Katsu Toast",
+      "category": "Janji Jiwa x Chef Ray Janson",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JanjiJiwaxRayJansonMenchiBeefKatsuToast_1789628206254.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread filled with crispy beef katsu, fresh cabbage, creamy mustard mayo, and a tangy sweet-savory Japanese-style sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "spreadtoastcombo",
+      "id": "5488",
+      "code": "5488",
+      "name": "Spread Toast Combo",
+      "category": "Special Offers",
+      "outletPrice": 40000,
+      "normalPrice": 40000,
+      "price": 40000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026000758A%201789089756070.png",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Get Our Plain Toast with Spread and claim your free drinks!",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "jiwatoastncoffeecombo",
+      "id": "5474",
+      "code": "5474",
+      "name": "Jiwa Toast n Coffee Combo",
+      "category": "Combo Hemat",
+      "outletPrice": 46000,
+      "normalPrice": 46000,
+      "price": 46000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026000857%201789114110538.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Enjoy your favorite Jiwa Toast with Coffee of your choice, starting from 29k",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "jiwatoastnnoncoffeecombo",
+      "id": "5475",
+      "code": "5475",
+      "name": "Jiwa Toast n Non-Coffee Combo",
+      "category": "Combo Hemat",
+      "outletPrice": 55000,
+      "normalPrice": 55000,
+      "price": 55000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2026000858%201789114664226.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Pair your favorite Jiwa Toast with a Non-Coffee drink, starting from 29k",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "b1g1largesahabatseries",
+      "id": "5412",
+      "code": "5412",
+      "name": "B1G1 Large Sahabat Series",
+      "category": "Combo Hemat",
+      "outletPrice": 44000,
+      "normalPrice": 44000,
+      "price": 44000,
+      "img": "https://assets.jiwa.app/Bundling/CMS/CS2025000760%201756973963460.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Buy 1 Get 1 Sahabat Series Large",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "babyroyalemilo",
+      "id": "3006",
+      "code": "3006",
+      "name": "Baby Royale Milo",
+      "category": "Kiddos' Pick",
+      "outletPrice": 15000,
+      "normalPrice": 15000,
+      "price": 15000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeBabyRoyaleMilo_1794968783828.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A playful blend of chocolatey richness and malty goodness, creating a deliciously creamy treat for little taste buds",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "babyclassicchocolate",
+      "id": "3005",
+      "code": "3005",
+      "name": "Baby Classic Chocolate",
+      "category": "Kiddos' Pick",
+      "outletPrice": 15000,
+      "normalPrice": 15000,
+      "price": 15000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeBabyClassicChocolate_1794968667610.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "All the chocolatey goodness little ones love, wrapped in a smooth and creamy treat that's simply delightful",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "americano",
+      "id": "2900",
+      "code": "2900",
+      "name": "Americano",
+      "category": "Coffee",
+      "outletPrice": 16000,
+      "normalPrice": 16000,
+      "price": 16000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeAmericano_1780831507500.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A smooth, no-fuss mix of premium espresso and water",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "signaturekopisusu",
+      "id": "2904",
+      "code": "2904",
+      "name": "Signature Kopi Susu",
+      "category": "Coffee",
+      "outletPrice": 20000,
+      "normalPrice": 20000,
+      "price": 20000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeSignatureKopiSusu_1780836111646.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Premium espresso meets fresh milk and irresistible aren sugar.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "caramelmacchiato",
+      "id": "2902",
+      "code": "2902",
+      "name": "Caramel Macchiato",
+      "category": "Coffee",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeCaramelMacchiato_1780835005726.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A perfectly balanced indulgence of premium espresso, fresh milk, rich caramel, and thick macchiato cream.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "iceddoubleshakenespresso",
+      "id": "2882",
+      "code": "2882",
+      "name": "Iced Double Shaken Espresso",
+      "category": "Coffee",
+      "outletPrice": 29000,
+      "normalPrice": 29000,
+      "price": 29000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeeIcedDoubleShakenEspresso_1780632387334.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A refreshing double shot of premium espresso iced shaken with fresh milk, served in a 10oz glass.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "lattex",
+      "id": "2877",
+      "code": "2877",
+      "name": "Latte X",
+      "category": "Coffee",
+      "outletPrice": 24000,
+      "normalPrice": 24000,
+      "price": 24000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJLatteXLatteX_1780624180660.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A creamy-smooth latte with a bold coffee edge, the perfect start to your X moment.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "mocha",
+      "id": "2908",
+      "code": "2908",
+      "name": "Mocha",
+      "category": "Coffee",
+      "outletPrice": 29000,
+      "normalPrice": 29000,
+      "price": 29000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeMocha_1780837370590.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A silky swirl of chocolate, premium espresso, and fresh milk with a comforting aftertaste.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "milomochamacchiato",
+      "id": "2907",
+      "code": "2907",
+      "name": "Milo Mocha Macchiato",
+      "category": "Coffee",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeMiloMochaMacchiato_1780837105919.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Premium espresso layered with fresh milk and the malty, chocolatey comfort of Milo.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "latte",
+      "id": "2906",
+      "code": "2906",
+      "name": "Latte",
+      "category": "Coffee",
+      "outletPrice": 21000,
+      "normalPrice": 21000,
+      "price": 21000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeLatte_1780836882080.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A comforting classic of premium espresso wrapped in fresh milk.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "vanillalatte",
+      "id": "2905",
+      "code": "2905",
+      "name": "Vanilla Latte",
+      "category": "Coffee",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeVanillaLatte_1780836497748.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Vanilla-flavored smooth latte.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "hazelnutlatte",
+      "id": "2903",
+      "code": "2903",
+      "name": "Hazelnut Latte",
+      "category": "Coffee",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeHazelnutLatte_1780835615686.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Hazelnut-flavored smooth latte.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "caramellatte",
+      "id": "2901",
+      "code": "2901",
+      "name": "Caramel Latte",
+      "category": "Coffee",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeCaramelLatte_1780833097930.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A smooth latte with just the right touch of caramel comfort.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabatlatte",
+      "id": "2875",
+      "code": "2875",
+      "name": "Sahabat Latte",
+      "category": "Sahabat Series",
+      "outletPrice": 17000,
+      "normalPrice": 17000,
+      "price": 17000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatLatte_1780623352066.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Our signature Sahabat Blend. No caption needed.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabatvanillalatte",
+      "id": "2876",
+      "code": "2876",
+      "name": "Sahabat Vanilla Latte",
+      "category": "Sahabat Series",
+      "outletPrice": 18000,
+      "normalPrice": 18000,
+      "price": 18000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatVanillaLatte_1780623768198.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Our signature Sahabat blend with smooth vanilla flavor for a creamy twist.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabatcaramellatte",
+      "id": "2873",
+      "code": "2873",
+      "name": "Sahabat Caramel Latte",
+      "category": "Sahabat Series",
+      "outletPrice": 18000,
+      "normalPrice": 18000,
+      "price": 18000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatCaramelLatte_1780622493405.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Our signature Sahabat Blend with caramel flavor and thick macchiato.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabathazelnutlatte",
+      "id": "2874",
+      "code": "2874",
+      "name": "Sahabat Hazelnut Latte",
+      "category": "Sahabat Series",
+      "outletPrice": 18000,
+      "normalPrice": 18000,
+      "price": 18000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatHazelnutLatte_1780622700079.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Our signature Sahabat Blend with a hint of hazelnut flavor.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "mangoamericano",
+      "id": "2879",
+      "code": "2879",
+      "name": "Mango Americano",
+      "category": "Flavored Americano",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeeMangoAmericano_1780625728386.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A refreshing iced Americano with a twist of mango and a hint of tangy tamarind flavor.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "montblanc",
+      "id": "2880",
+      "code": "2880",
+      "name": "Mont Blanc",
+      "category": "Flavored Americano",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeeMontBlanc_1780631652860.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A smooth kick of iced Americano topped with a sweet foam, a hint of orange zest, and warm nutty aroma",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "pearshakenamericano",
+      "id": "2881",
+      "code": "2881",
+      "name": "Pear Shaken Americano",
+      "category": "Flavored Americano",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeePearShakenAmericano_1780631945762.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A refreshing pear-flavored premium americano.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "blackforestamericano",
+      "id": "2878",
+      "code": "2878",
+      "name": "Black Forest Americano",
+      "category": "Flavored Americano",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeeBlackForestAmericano_1780625180793.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "An iced Americano swirled with buttery sweetness and creamy foam on top.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "berrybrew",
+      "id": "2954",
+      "code": "2954",
+      "name": "Berry Brew",
+      "category": "Flavored Americano",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/SummerSeriesBerryBrew_1786802914995.png",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A mix of strawberry flavor with a hint of mango and coconut water, \nfinished with a light americano. Smooth and easy to enjoy, with a gentle coffee finish.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "lycheeteawithcocojelly",
+      "id": "3000",
+      "code": "3000",
+      "name": "Lychee Tea With Coco Jelly",
+      "category": "Tea-Based",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/FlavoredTeaLycheeTeaWithCocoJelly_1794236234524.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A soothing lychee-flavored tea and coconut jelly.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "peachteawithcocojelly",
+      "id": "3001",
+      "code": "3001",
+      "name": "Peach Tea With Coco Jelly",
+      "category": "Tea-Based",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/FlavoredTeaPeachTeaWithCocoJelly_1794236281528.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A refreshing peach-flavored tea and coconut jelly.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "earlgreytea",
+      "id": "2885",
+      "code": "2885",
+      "name": "Earl Grey Tea",
+      "category": "Tea-Based",
+      "outletPrice": 20000,
+      "normalPrice": 20000,
+      "price": 20000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeEarlGreyTea_1780635159749.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Classic black Earl Grey tea",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "thaimilktea",
+      "id": "2987",
+      "code": "2987",
+      "name": "Thai Milk Tea",
+      "category": "Tea-Based",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeThaiMilkTea_1788148621760.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Thai-styled milk tea.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "lemonteawithcocojelly",
+      "id": "2886",
+      "code": "2886",
+      "name": "Lemon Tea With Coco Jelly",
+      "category": "Tea-Based",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeLemonTeaWithCocoJelly_1780797976835.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A zesty lemon-flavored tea with a juicy citrus kick and coconut jelly.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "earlgreymilktea",
+      "id": "2883",
+      "code": "2883",
+      "name": "Earl Grey Milk Tea",
+      "category": "Tea-Based",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeEarlGreyMilkTea_1780633867639.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A creamy twist of black Earl Grey tea with fresh milk and brown sugar.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "ubematcha",
+      "id": "2975",
+      "code": "2975",
+      "name": "Ube Matcha",
+      "category": "Non-Coffee",
+      "outletPrice": 27000,
+      "normalPrice": 27000,
+      "price": 27000,
+      "img": "https://assets.jiwa.app/Product/CMS/UBESeriesUbeMatcha_1787543539372.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A playful mix of earthy matcha, creamy ube, and a salty twist that never \nfeels boring.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "ubecoconutcloud",
+      "id": "2976",
+      "code": "2976",
+      "name": "Ube Coconut Cloud",
+      "category": "Non-Coffee",
+      "outletPrice": 27000,
+      "normalPrice": 27000,
+      "price": 27000,
+      "img": "https://assets.jiwa.app/Product/CMS/UBESeriesUbeCoconutCloud_1787545093961.png",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A Creamy ube cloud melts into fresh coconut water, creating a smooth and refreshing contrast in every sip.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "matchalatte",
+      "id": "2889",
+      "code": "2889",
+      "name": "Matcha Latte",
+      "category": "Non-Coffee",
+      "outletPrice": 33000,
+      "normalPrice": 33000,
+      "price": 33000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeMatchaLatte_1780801531355.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A calming blend of fresh milk and bold matcha, made to refresh your senses.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "hazelnutchoco",
+      "id": "2910",
+      "code": "2910",
+      "name": "Hazelnut Choco",
+      "category": "Non-Coffee",
+      "outletPrice": 28000,
+      "normalPrice": 28000,
+      "price": 28000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJNonCoffeeHazelnutChoco_1780837983538.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Velvety chocolate layered with a subtle warmth of hazelnut. Sweet, soft, and satisfying.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "classicchocolate",
+      "id": "2909",
+      "code": "2909",
+      "name": "Classic Chocolate",
+      "category": "Non-Coffee",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJNonCoffeeClassicChocolate_1780837733919.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A timeless chocolate experience you’ll keep coming back to.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "royalemilo",
+      "id": "2891",
+      "code": "2891",
+      "name": "Royale Milo",
+      "category": "Non-Coffee",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeRoyaleMilo_1780802516328.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A pure guilty pleasure. Creamy Classic Milo loaded with extra Milo on top.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "milomacchiato",
+      "id": "2890",
+      "code": "2890",
+      "name": "Milo Macchiato",
+      "category": "Non-Coffee",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJNonCoffeeMiloMacchiato_1780802252885.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "The Classic Milo layered with irresistible thick macchiato.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "creamyberrypop",
+      "id": "2955",
+      "code": "2955",
+      "name": "Creamy Berry Pop",
+      "category": "Non-Coffee",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/SummerSeriesCreamyBerryPop_1786802988482.png",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A creamy strawberry base with a hint of mango, coconut water, oat milk, \nand fresh milk. Rich, smooth, and gently refreshing.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "beefteriyakilitetoast",
+      "id": "2613",
+      "code": "2613",
+      "name": "Beef Teriyaki - Lite Toast",
+      "category": "Lite Toast",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/SummerSeriesToastOCBeefTeriyakiLiteToast_1791551930351.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Small-sized toast dengan beef patty juicy, scrambled eggs, sauteed onion, saus teriyaki, dan Japanese Mayonnaise",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "blackpepperbeeflitetoast",
+      "id": "2612",
+      "code": "2612",
+      "name": "Black Pepper Beef - Lite Toast",
+      "category": "Lite Toast",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/SummerSeriesToastOCBlackPepperBeefLiteToast_1791551905566.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Small-sized toasted bread with beef rashers, scrambled eggs, sautéed onions, black pepper sauce, and parsley sprinkles.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "eggncheese",
+      "id": "2818",
+      "code": "2818",
+      "name": "Egg n Cheese",
+      "category": "Jiwa Toast",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastEggnCheese_1791551747118.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with omelette and cheese, served with Jiwa Toast’s signature sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "creamyeggtruffle",
+      "id": "1589",
+      "code": "1589",
+      "name": "Creamy Egg Truffle",
+      "category": "Jiwa Toast",
+      "outletPrice": 36000,
+      "normalPrice": 36000,
+      "price": 36000,
+      "img": "https://assets.jiwa.app/Product/CMS/JTxCreamyEggTruffleCreamyEggTruffle_1791551845267.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread topped with scrambled eggs, sauteed champignon mushrooms, truffle sauce, cheese sauce, and parsley sprinkles.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "crispychickenmentai",
+      "id": "2841",
+      "code": "2841",
+      "name": "Crispy Chicken Mentai",
+      "category": "Jiwa Toast",
+      "outletPrice": 36000,
+      "normalPrice": 36000,
+      "price": 36000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastCrispyChickenMentai_1791551644649.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with crispy chicken, coleslaw, cheese slice, and mentai sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "cheezycrispychickenmentai",
+      "id": "2840",
+      "code": "2840",
+      "name": "Cheezy Crispy Chicken Mentai",
+      "category": "Jiwa Toast",
+      "outletPrice": 36000,
+      "normalPrice": 36000,
+      "price": 36000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastCheezyCrispyChickenMentai_1791551387906.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with crispy chicken, coleslaw, omelette, mentai sauce, and cheese sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "ultimatecheesybeef",
+      "id": "2821",
+      "code": "2821",
+      "name": "Ultimate Cheesy Beef",
+      "category": "Jiwa Toast",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastUltimateCheesyBeef_1791551685658.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with beef, coleslaw, omelette, cheese, and cheese sauce on top.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "smokedbeefncheese",
+      "id": "2819",
+      "code": "2819",
+      "name": "Smoked Beef n Cheese",
+      "category": "Jiwa Toast",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastSmokedBeefnCheese_1791551596787.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with smoked beef, coleslaw, omelette, cheese, and Jiwa Toast’s signature sauce",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "spicybulgogi",
+      "id": "2820",
+      "code": "2820",
+      "name": "Spicy Bulgogi",
+      "category": "Jiwa Toast",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastSpicyBulgogi_1791864406390.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread filled with beef, coleslaw, omelette, cheese, and spicy bulgogi sauce",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "beeftrufflemayo",
+      "id": "189",
+      "code": "189",
+      "name": "Beef Truffle Mayo",
+      "category": "Jiwa Toast",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastBeefTruffleMayo_1791551351609.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with beef, omelette, cheese, garlic flakes, and truffle mayo",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "crispyspicychicken",
+      "id": "2815",
+      "code": "2815",
+      "name": "Crispy Spicy Chicken",
+      "category": "Jiwa Toast",
+      "outletPrice": 36000,
+      "normalPrice": 36000,
+      "price": 36000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastCrispySpicyChicken_1791551783585.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread loaded with crispy-spicy chicken fillet and Jiwa Toast’s signature sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "spicybuldakchicken",
+      "id": "2842",
+      "code": "2842",
+      "name": "Spicy Buldak Chicken",
+      "category": "Jiwa Toast",
+      "outletPrice": 35000,
+      "normalPrice": 35000,
+      "price": 35000,
+      "img": "https://assets.jiwa.app/Product/CMS/BlackToastSeriesSpicyBuldakChicken_1777340978169.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Crispy and soft charcoal toast filled with spicy and savory taste in one bite. Juicy chicken with spicy buldak sauce, balanced with creamy mayo, fresh lettuce and coleslaw",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "honeygochujangchicken",
+      "id": "2843",
+      "code": "2843",
+      "name": "Honey Gochujang Chicken",
+      "category": "Jiwa Toast",
+      "outletPrice": 30000,
+      "normalPrice": 30000,
+      "price": 30000,
+      "img": "https://assets.jiwa.app/Product/CMS/BlackToastSeriesHoneyGochujangChicken_1777341144946.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Crispy and soft charcoal toast filled with sweet, savory, and mildly spicy taste in on bite. Juicy chicken coated in bold honey gochujang sauce, balanced with creamy mayo, fresh lettuce, and coleslaw.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "saltedeggchickenlitetoast",
+      "id": "2845",
+      "code": "2845",
+      "name": "Salted Egg Chicken - Lite Toast",
+      "category": "Jiwa Toast",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/SaltedEggToastOCSaltedEggChickenLiteToast_1777341731286.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Small-sized toasted bread with crispy, juicy chicken, layered with creamy salted egg sauce for a rich and savory bite.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "saltedeggchickentoast",
+      "id": "2844",
+      "code": "2844",
+      "name": "Salted Egg Chicken Toast",
+      "category": "Jiwa Toast",
+      "outletPrice": 38000,
+      "normalPrice": 38000,
+      "price": 38000,
+      "img": "https://assets.jiwa.app/Product/CMS/SaltedEggToastOCSaltedEggChickenToast_1777341329189.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread with crispy, juicy chicken, layered with creamy salted egg sauce for a rich and savory bite",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "crunchychoco",
+      "id": "2816",
+      "code": "2816",
+      "name": "Crunchy Choco",
+      "category": "Jiwa Toast",
+      "outletPrice": 37000,
+      "normalPrice": 37000,
+      "price": 37000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastCrunchyChoco_1776149519137.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Toasted bread spread with crunchy chocolate and topped with crispy corn flakes.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithkayaspread",
+      "id": "2965",
+      "code": "2965",
+      "name": "Plain Toast With Kaya Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 24000,
+      "normalPrice": 24000,
+      "price": 24000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithKayaSpread_1783408909695.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Kaya Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithnastarspread",
+      "id": "2967",
+      "code": "2967",
+      "name": "Plain Toast With Nastar Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithNastarSpread_1783409075599.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Nastar Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithblueberryspread",
+      "id": "2963",
+      "code": "2963",
+      "name": "Plain Toast With Blueberry Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 24000,
+      "normalPrice": 24000,
+      "price": 24000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithBlueberrySpread_1783408608550.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Blueberry Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithstrawberryspread",
+      "id": "2962",
+      "code": "2962",
+      "name": "Plain Toast With Strawberry Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 24000,
+      "normalPrice": 24000,
+      "price": 24000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithStrawberrySpread_1783408474242.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Strawberry Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithchococrunchyspread",
+      "id": "2966",
+      "code": "2966",
+      "name": "Plain Toast With Choco Crunchy Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithChocoCrunchySpread_1783408992942.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Choco Crunchy Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "plaintoastwithpeanutbutterspread",
+      "id": "2964",
+      "code": "2964",
+      "name": "Plain Toast With Peanut Butter Spread",
+      "category": "Jiwa Toast",
+      "outletPrice": 26000,
+      "normalPrice": 26000,
+      "price": 26000,
+      "img": "https://assets.jiwa.app/Product/CMS/SpreadToastOCPlainToastWithPeanutButterSpread_1783408824385.webp",
+      "isSoldOut": false,
+      "isFood": true,
+      "desc": "Plain Toast With Peanut Butter Spread",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "frenchfries",
+      "id": "424",
+      "code": "424",
+      "name": "French Fries",
+      "category": "Bites",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastFrenchFries_1759707791704.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Original french fries.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "crispychickennugget",
+      "id": "1386",
+      "code": "1386",
+      "name": "Crispy Chicken Nugget",
+      "category": "Bites",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastCrispyChickenNugget_1759707894171.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "5 pieces of crispy chicken nuggets.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "waliktofufritters",
+      "id": "1592",
+      "code": "1592",
+      "name": "Walik Tofu Fritters",
+      "category": "Bites",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastWalikTofuFritters_1759707924146.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Crispy walik tofu served with sweet & spicy sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sundanesecireng",
+      "id": "1590",
+      "code": "1590",
+      "name": "Sundanese Cireng",
+      "category": "Bites",
+      "outletPrice": 25000,
+      "normalPrice": 25000,
+      "price": 25000,
+      "img": "https://assets.jiwa.app/Product/CMS/JiwaToastSundaneseCireng_1759711047201.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Crispy Sundanese-style cireng served with sweet and spicy dipping sauce.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "fusionsnackplatternugget",
+      "id": "2974",
+      "code": "2974",
+      "name": "Fusion Snack Platter - Nugget",
+      "category": "Bites",
+      "outletPrice": 50000,
+      "normalPrice": 50000,
+      "price": 50000,
+      "img": "https://assets.jiwa.app/Product/CMS/RamadhanSeriesPlatters2026FusionSnackPlatterNugget_1787280928432.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A fun combination of gochujang-glazed chicken nugget, tahu walik, and sweet potato fries.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "fusionsnackplatterpop",
+      "id": "2789",
+      "code": "2789",
+      "name": "Fusion Snack Platter - Pop",
+      "category": "Bites",
+      "outletPrice": 50000,
+      "normalPrice": 50000,
+      "price": 50000,
+      "img": "https://assets.jiwa.app/Product/CMS/RamadhanSeriesPlatters2026FusionSnackPlatter_1770017917537.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A fun combination of gochujang-glazed chicken pop, tahu walik, and sweet potato fries.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "savorysnackplatter",
+      "id": "2790",
+      "code": "2790",
+      "name": "Savory Snack Platter",
+      "category": "Bites",
+      "outletPrice": 50000,
+      "normalPrice": 50000,
+      "price": 50000,
+      "img": "https://assets.jiwa.app/Product/CMS/RamadhanSeriesPlatters2026SavorySnackPlatter_1770018060324.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "A satisfying mix of crispy chicken nuggets, cireng, tahu walik, and French fries. Perfect for sharing and enjoying after iftar.",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "mineralwater",
+      "id": "2993",
+      "code": "2993",
+      "name": "Mineral Water",
+      "category": "Ready to Drink",
+      "outletPrice": 9000,
+      "normalPrice": 9000,
+      "price": 9000,
+      "img": "https://assets.jiwa.app/Product/CMS/ReadyToDrinkMineralWater_1793699323898.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Mineral Water 330 ml",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "signaturekopisusu1l",
+      "id": "2944",
+      "code": "2944",
+      "name": "Signature Kopi Susu 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeSignatureKopiSusu1L_1780885344744.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Signature Kopi Susu 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabatlatte1l",
+      "id": "2952",
+      "code": "2952",
+      "name": "Sahabat Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 85000,
+      "normalPrice": 85000,
+      "price": 85000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatLatte1L_1780889713429.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Sahabat Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "caramellatte1l",
+      "id": "2942",
+      "code": "2942",
+      "name": "Caramel Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeCaramelLatte1L_1780884870010.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Caramel Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabatcaramellatte1l",
+      "id": "2950",
+      "code": "2950",
+      "name": "Sahabat Caramel Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatCaramelLatte1L_1780887696906.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Sahabat Caramel Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "hazelnutlatte1l",
+      "id": "2943",
+      "code": "2943",
+      "name": "Hazelnut Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeHazelnutLatte1L_1780885000600.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Hazelnut Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "americano1l",
+      "id": "2941",
+      "code": "2941",
+      "name": "Americano 1L",
+      "category": "Bottled",
+      "outletPrice": 75000,
+      "normalPrice": 75000,
+      "price": 75000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeAmericano1L_1780884018407.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Americano 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "hazelnutchoco1l",
+      "id": "2949",
+      "code": "2949",
+      "name": "Hazelnut Choco 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJNonCoffeeHazelnutChoco1L_1780887547451.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Hazelnut Choco 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "classicchocolate1l",
+      "id": "2948",
+      "code": "2948",
+      "name": "Classic Chocolate 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJNonCoffeeClassicChocolate1L_1780887416344.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Classic Chocolate 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "mangoamericano1l",
+      "id": "2947",
+      "code": "2947",
+      "name": "Mango Americano 1L",
+      "category": "Bottled",
+      "outletPrice": 98000,
+      "normalPrice": 98000,
+      "price": 98000,
+      "img": "https://assets.jiwa.app/Product/CMS/JJCoffeeMangoAmericano1L_1780886632200.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Mango Americano 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "latte1l",
+      "id": "2946",
+      "code": "2946",
+      "name": "Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 90000,
+      "normalPrice": 90000,
+      "price": 90000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeLatte1L_1780886221517.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "vanillalatte1l",
+      "id": "2945",
+      "code": "2945",
+      "name": "Vanilla Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 100000,
+      "normalPrice": 100000,
+      "price": 100000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJCoffeeVanillaLatte1L_1780885472700.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Vanilla Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    },
+    {
+      "key": "sahabathazelnutlatte1l",
+      "id": "2951",
+      "code": "2951",
+      "name": "Sahabat Hazelnut Latte 1L",
+      "category": "Bottled",
+      "outletPrice": 90000,
+      "normalPrice": 90000,
+      "price": 90000,
+      "img": "https://assets.jiwa.app/Product/CMS/RJJSahabatSahabatHazelnutLatte1L_1780889505630.webp",
+      "isSoldOut": false,
+      "isFood": false,
+      "desc": "Sahabat Hazelnut Latte 1L",
+      "options": {
+        "sizes": [
+          "Regular"
+        ],
+        "temps": [
+          "Ice",
+          "Hot"
+        ],
+        "ices": [
+          "Normal Ice",
+          "Less Ice",
+          "No Ice"
+        ],
+        "sugars": [
+          "Normal Sugar",
+          "Less Sugar",
+          "No Sugar"
+        ]
+      }
+    }
+  ],
+  "updatedAt": "2026-11-20T16:30:00+07:00"
+}
