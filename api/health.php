@@ -12,6 +12,7 @@ require_once __DIR__ . '/../includes/CoffeeApi.php';
 
 $api = new CoffeeApi();
 
+
 echo json_encode([
     'status' => 'OK',
     'app' => config('store.name', 'Zona Fitri'),
