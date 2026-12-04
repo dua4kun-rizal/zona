@@ -32,12 +32,12 @@ $config = [
         'fore'   => 'https://foreapi.swamptechnology.id',
         'tomoro' => 'https://tomoroapi.swamptechnology.id',
     ],
-    'api_timeout' => 8, // 8s timeout for swamptechnology endpoints
+    'api_timeout' => 11, // 11s timeout for swamptechnology endpoints
 
-    // Cache TTL Settings (in seconds)
+    // Cache TTL Settings (in seconds) - Menu stock is 0s (100% live), Outlets minimal 60s directory cache
     'cache_ttl' => [
-        'outlets' => 1800,  // 30 minutes for outlets list
-        'menu' => 20,       // 20 seconds for live outlet-specific stock
+        'outlets' => 60,    // 1 minute lightweight directory cache (searches always live)
+        'menu' => 0,        // Zero cache for live outlet-specific stock & prices
     ],
 
     // Store & Admin Branding
@@ -134,13 +134,13 @@ $config = [
         ],
     ],
 
-    // Client Revision: Pembelian 1 cup +1.000 HANYA jika harga asli di bawah 17.000 DAN harga web di bawah 13.000.
-    // Menu dengan harga asli >= 17.000 atau harga web >= 13.000 bebas tambahan fee (+0).
+    // Client Revision: Pembelian 1 cup Kopi Kenangan kena +1.000,
+    // KECUALI harga asli 19.000 - 21.000 (bebas biaya). Harga asli < 19.000 atau > 21.000 kena +1.000.
     'fees' => [
         'single_item_fee' => 1000,
         'plastic_bag_fee' => 1000,
-        'min_normal_price' => 17000,
-        'min_web_price' => 13000,
+        'exempt_normal_min' => 19000,
+        'exempt_normal_max' => 21000,
     ],
 
     // Multi-Brand Coffee Configuration (Kopi Kenangan, Tomoro Coffee, Fore Coffee, Janji Jiwa)
@@ -157,8 +157,8 @@ $config = [
             'fee' => [
                 'mode' => 'single_tier',
                 'single' => 1000,
-                'minNormalPrice' => 17000,
-                'minWebPrice' => 13000,
+                'exemptNormalMin' => 19000,
+                'exemptNormalMax' => 21000,
                 'bundleFree' => true,
                 'freeFromQty' => 2,
                 'perItem' => 0,

@@ -12,14 +12,9 @@ header('Content-Type: application/json; charset=UTF-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-if (!empty($_GET['q']) || !empty($_GET['lat'])) {
-    header('Cache-Control: no-cache, no-store, must-revalidate');
-    header('Pragma: no-cache');
-    header('Expires: 0');
-} else {
-    // Vercel Edge CDN Cache: cache outlet di Edge selama 1 menit, stale-while-revalidate 10 menit
-    header('Cache-Control: public, s-maxage=60, max-age=30, stale-while-revalidate=600');
-}
+header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     exit(0);

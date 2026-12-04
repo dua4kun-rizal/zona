@@ -1,5 +1,5 @@
 // Shared UI for the home and store pages: config, theme, drawer, sheets, dialogs, CS chat.
-import { calcFee, formatRp, waLink } from './shared/order.js?v=7bundlingfix';
+import { calcFee, formatRp, waLink } from './shared/order.js?v=20261204_realtime';
 
 export const icons = {
   menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
@@ -468,7 +468,11 @@ export function feeText(rule) {
   if (!rule || rule.mode === 'none') return 'Tanpa fee jasa.';
   if (rule.mode === 'per_item') return `Fee jasa <b>${formatRp(rule.perItem)}</b> per menu (paket bundling sudah termasuk fee).`;
   const lines = [];
-  lines.push(`Beli 1 menu: fee <b>${formatRp(rule.single)}</b>`);
+  if (rule.exemptNormalMin != null && rule.exemptNormalMax != null) {
+    lines.push(`Beli 1 menu: fee <b>${formatRp(rule.single)}</b> (bebas fee untuk menu harga outlet <b>${formatRp(rule.exemptNormalMin)}–${formatRp(rule.exemptNormalMax)}</b>)`);
+  } else {
+    lines.push(`Beli 1 menu: fee <b>${formatRp(rule.single)}</b>`);
+  }
   if (Number(rule.singleSpecial) && rule.singleSpecial !== rule.single) lines.push(`Beli 1 Frappe / Food: fee <b>${formatRp(rule.singleSpecial)}</b>`);
   if (Number(rule.freeFromQty) > 0) lines.push(`Beli ${rule.freeFromQty} menu atau lebih${rule.bundleFree !== false ? ', atau paket bundling' : ''}: <b>gratis fee</b>`);
   return lines.join('<br>');

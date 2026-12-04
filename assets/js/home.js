@@ -1,7 +1,7 @@
 import {
   $, $$, api, bundleCollage, esc, icons, initTheme, loadConfig, logoHtml, mountInfoSheets, openDrawer, openSheet, renderDrawer, shopClosedBanner, store, toggleTheme, watchNavScroll,
-} from './common.js?v=7bundlingfix';
-import { cartTotals, formatRp } from './shared/order.js?v=7bundlingfix';
+} from './common.js?v=20261204_realtime';
+import { cartTotals, formatRp } from './shared/order.js?v=20261204_realtime';
 
 const PERK_ICONS = [icons.tag, icons.pulse, icons.chat];
 

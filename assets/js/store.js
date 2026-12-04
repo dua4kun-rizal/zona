@@ -2,8 +2,8 @@
 import {
   $, $$, api, avatarText, bundleCollage, catIcon, closeSheet, esc, icons, initTheme, loadConfig, logoHtml, mountInfoSheets, openDrawer, openSheet,
   renderDrawer, shopClosedBanner, showDialog, store, toast, toggleTheme, watchNavScroll,
-} from './common.js?v=20261128_refactor';
-import { buildWaMessage, cartTotals, formatRp, normalizePhone, optionText, orderCode, roundTo, waLink } from './shared/order.js?v=20261128_fee1cup';
+} from './common.js?v=20261204_realtime';
+import { buildWaMessage, cartTotals, formatRp, normalizePhone, optionText, orderCode, roundTo, waLink } from './shared/order.js?v=20261204_realtime';
 
 const SLUG_TO_BRAND = { kopikenangan: 'kopken', kopken: 'kopken', tomoro: 'tomoro', fore: 'fore', janjiw: 'jiwa', janjijiwa: 'jiwa', jiwa: 'jiwa' };
 
@@ -125,15 +125,10 @@ async function init() {
 
 async function preloadOutlets() {
   if (S.allOutlets && S.allOutlets.length) return S.allOutlets;
-  const cached = store.get(`jo_outlets_v2_${S.brandId}`);
-  if (cached && Array.isArray(cached) && cached.length) {
-    S.allOutlets = cached;
-    return S.allOutlets;
-  }
+  try { store.remove(`jo_outlets_v2_${S.brandId}`); } catch {}
   try {
     const res = await api(`/api/${S.brandId}/outlets`);
     S.allOutlets = res.outlets || [];
-    if (S.allOutlets.length) store.set(`jo_outlets_v2_${S.brandId}`, S.allOutlets);
     return S.allOutlets;
   } catch (e) {
     return [];
@@ -822,6 +817,74 @@ function renderOutletCard() {
   document.dispatchEvent(new CustomEvent('outlet-changed'));
 }
 
+function isLegacyKopkenPromo(item) {
+  if (!item || S.brandId !== 'kopken' || item.isBundle) return false;
+  const name = String(item.name || '');
+  const key = String(item.key || '');
+  const cat = String(item.category || '').trim();
+  return /buy\s*\d|disc(?:\b|\s*\d|%)|discount|diskon|free\s*upsize|super\s*sale|hanya\s*\d+\s*rb|peka\s*\d|pahe\s*\d/i.test(name)
+    || /buy\d|disc\d|buy2disc|freeupsize|peka\d|pahe\d/i.test(key)
+    || /^(promo|combo|promo\s*&\s*combo)$/i.test(cat);
+}
+
+function normalizeMenuData(menu) {
+  if (!menu || !Array.isArray(menu.items)) return menu;
+  const removedPromoKeys = new Set();
+  menu.items = menu.items.filter((it) => {
+    if (isLegacyKopkenPromo(it)) {
+      if (it.key) removedPromoKeys.add(it.key);
+      return false;
+    }
+    return true;
+  });
+  if (removedPromoKeys.size && Array.isArray(menu.categories)) {
+    for (const c of menu.categories) {
+      if (Array.isArray(c.items)) {
+        c.items = c.items.filter((k) => !removedPromoKeys.has(k));
+      }
+    }
+  }
+  for (const it of menu.items) {
+    if (S.brandId === 'tomoro' && !it.img) {
+      it.img = `/img/menu/tomoro/${(it.key || '').replace(/[^a-z0-9]/g, '')}.webp`;
+    }
+
+    // Client explicit pricing override for Roti:
+    // Coklat Klasik paten Rp8.000, Susu Manis paten Rp9.000
+    if (/roticoklatklasik/i.test(it.key || '') || /coklat\s*klasik/i.test(it.name || '')) {
+      it.price = 8000;
+      it.normalPrice = 9000;
+      it.outletPrice = 9000;
+    } else if (/rotisusumanis/i.test(it.key || '') || /susu\s*manis/i.test(it.name || '')) {
+      it.price = 9000;
+      it.normalPrice = 10000;
+      it.outletPrice = 10000;
+    }
+
+    // Client revision: Babychino & Butterscotch Sea Salt Crumble reg only
+    if (/baby|butterscotch\s*sea\s*salt\s*crumble/i.test((it.name || '') + ' ' + (it.key || ''))) {
+      delete it.largePrice;
+      delete it.largeNormal;
+      delete it.largeOutletPrice;
+      delete it.jumboPrice;
+      delete it.jumboNormal;
+      delete it.jumboOutletPrice;
+      if (it.options) {
+        it.options.sizes = ['Regular'];
+      }
+    }
+
+    // Client revision: Gausah ada jumbo untuk semua menu
+    delete it.jumboPrice;
+    delete it.jumboNormal;
+    delete it.jumboOutletPrice;
+    if (it.options && Array.isArray(it.options.sizes)) {
+      it.options.sizes = it.options.sizes.filter((s) => !/jumbo/i.test(s));
+    }
+  }
+  return menu;
+}
+
 // ═══════════════ MENU ═══════════════
 async function loadMenu(forceRefresh = false) {
   const menuEl = $('#menu');
@@ -836,47 +899,7 @@ async function loadMenu(forceRefresh = false) {
     const qs = [];
     if (code) qs.push(`outlet=${encodeURIComponent(code)}`);
     if (forceRefresh) qs.push('refresh=1');
-    S.menu = await api(`/api/${S.brandId}/menu?${qs.join('&')}`);
-    if (S.menu && Array.isArray(S.menu.items)) {
-      for (const it of S.menu.items) {
-        if (S.brandId === 'tomoro' && !it.img) {
-          it.img = `/img/menu/tomoro/${(it.key || '').replace(/[^a-z0-9]/g, '')}.webp`;
-        }
-
-        // Client explicit pricing override for Roti:
-        // Coklat Klasik paten Rp8.000, Susu Manis paten Rp9.000
-        if (/roticoklatklasik/i.test(it.key || '') || /coklat\s*klasik/i.test(it.name || '')) {
-          it.price = 8000;
-          it.normalPrice = 9000;
-          it.outletPrice = 9000;
-        } else if (/rotisusumanis/i.test(it.key || '') || /susu\s*manis/i.test(it.name || '')) {
-          it.price = 9000;
-          it.normalPrice = 10000;
-          it.outletPrice = 10000;
-        }
-
-        // Client revision: Babychino & Butterscotch Sea Salt Crumble reg only
-        if (/baby|butterscotch\s*sea\s*salt\s*crumble/i.test((it.name || '') + ' ' + (it.key || ''))) {
-          delete it.largePrice;
-          delete it.largeNormal;
-          delete it.largeOutletPrice;
-          delete it.jumboPrice;
-          delete it.jumboNormal;
-          delete it.jumboOutletPrice;
-          if (it.options) {
-            it.options.sizes = ['Regular'];
-          }
-        }
-
-        // Client revision: Gausah ada jumbo untuk semua menu
-        delete it.jumboPrice;
-        delete it.jumboNormal;
-        delete it.jumboOutletPrice;
-        if (it.options && Array.isArray(it.options.sizes)) {
-          it.options.sizes = it.options.sizes.filter((s) => !/jumbo/i.test(s));
-        }
-      }
-    }
+    S.menu = normalizeMenuData(await api(`/api/${S.brandId}/menu?${qs.join('&')}`));
     S.byKey = new Map(S.menu.items.map((i) => [i.key, i]));
     const hasBundles = S.menu.categories.some((c) => c.kind === 'bundle');
     const modeSeg = $('#modeSeg');
@@ -1242,9 +1265,6 @@ function openItem(key, editIndex = null) {
   $('#qtyVal').textContent = S.sheet.qty;
   renderOptions();
   openSheet('itemSheet');
-
-  // Exact variants and stock straight from the outlet / API
-  if (!isItemFood(item)) loadItemDetail(item, line);
 }
 
 /** Shop-made add-ons ("Extra es batu", …) for drinks, as a multi-select group. */
@@ -1336,6 +1356,7 @@ function staticGroups(item) {
       values: [
         { id: 'vanilla_syrup', text: 'Vanilla Syrup', name: 'Vanilla Syrup', price: 6000 },
         { id: 'caramel_syrup', text: 'Caramel Syrup', name: 'Caramel Syrup', price: 6000 },
+        { id: 'hazelnut_syrup', text: 'Hazelnut Syrup', name: 'Hazelnut Syrup', price: 6000 },
       ],
     });
   }
@@ -2090,6 +2111,16 @@ function saveCart(bump = false) {
 /** After the outlet (and so the menu) changes, refresh prices and flag sold-out lines. */
 function syncCart() {
   let changed = false;
+  const cleanedCart = S.cart.filter((l) => {
+    const item = S.byKey.get(l.key);
+    if (!item && isLegacyKopkenPromo(l)) {
+      changed = true;
+      return false;
+    }
+    return true;
+  });
+  S.cart = cleanedCart;
+
   for (const l of S.cart) {
     const item = S.byKey.get(l.key);
     let sold = !item || item.isSoldOut;
@@ -2101,10 +2132,18 @@ function syncCart() {
         l.basePrice = price;
         changed = true;
       }
-    } else if (item && item.price !== l.basePrice) {
-      l.price = Math.max(0, item.price + (l.price - l.basePrice));
-      l.basePrice = item.price;
-      changed = true;
+    } else if (item) {
+      if (item.price !== l.basePrice) {
+        l.price = Math.max(0, item.price + (l.price - l.basePrice));
+        l.basePrice = item.price;
+        changed = true;
+      }
+      const nextNormal = item.normalPrice || item.outletPrice || null;
+      if (nextNormal != null && l.normalPrice !== nextNormal) {
+        l.normalPrice = nextNormal;
+        l.outletPrice = item.outletPrice || nextNormal;
+        changed = true;
+      }
     }
     if (Boolean(l.soldOut) !== Boolean(sold)) {
       l.soldOut = sold;
@@ -2265,7 +2304,7 @@ async function checkout() {
     const code = S.outlet && !S.outlet.manual ? S.outlet.code : defaultCode;
     const freshMenu = await api(`/api/${S.brandId}/menu?outlet=${encodeURIComponent(code)}&refresh=1`, { cache: 'no-store' });
     if (freshMenu && Array.isArray(freshMenu.items)) {
-      S.menu = freshMenu;
+      S.menu = normalizeMenuData(freshMenu);
       S.byKey = new Map(S.menu.items.map((i) => [i.key, i]));
       syncCart();
       renderCart();

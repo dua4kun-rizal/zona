@@ -27,8 +27,8 @@ const State = {
   fees: {
     singleItemFee: 1000,
     plasticBagFee: 1000,
-    minNormalPrice: 17000,
-    minWebPrice: 13000,
+    exemptNormalMin: 19000,
+    exemptNormalMax: 21000,
   },
   plasticBagSelected: false,
 };
@@ -812,18 +812,18 @@ window.updateCartItemQty = (idx, delta) => {
 
 function updateCartBillSummary(subtotal, totalQty) {
   const isKopken = (State.brand || State.currentBrand || 'kopken') === 'kopken';
+  const hasBundle = State.cart.some((it) => it.isBundle);
   const firstItem = State.cart[0];
-  const firstPrice = firstItem ? (firstItem.price || 0) : 0;
   const firstNormalPrice = firstItem ? (firstItem.normalPrice || firstItem.outletPrice || 0) : 0;
 
-  const minNormal = State.fees.minNormalPrice || 17000;
-  const minWeb = State.fees.minWebPrice || 13000;
+  const exemptMin = State.fees.exemptNormalMin || 19000;
+  const exemptMax = State.fees.exemptNormalMax || 21000;
 
-  // Bebas biaya jika harga asli >= 17.000 ATAU harga web >= 13.000.
-  // Fee +1.000 HANYA jika membeli 1 cup dengan harga asli < 17.000 DAN harga web < 13.000.
-  const isExempt = (firstNormalPrice >= minNormal) || (firstPrice >= minWeb);
+  // Bebas biaya jika harga asli 19.000 - 21.000.
+  // Harga asli < 19.000 atau > 21.000 dikenakan fee +1.000 jika pembelian 1 item Kopken.
+  const isExempt = (firstNormalPrice >= exemptMin && firstNormalPrice <= exemptMax);
 
-  const singleItemFee = (isKopken && totalQty === 1 && !isExempt) ? (State.fees.singleItemFee || 1000) : 0;
+  const singleItemFee = (isKopken && !hasBundle && totalQty === 1 && !isExempt) ? (State.fees.singleItemFee || 1000) : 0;
   const plasticBagFee = State.plasticBagSelected ? State.fees.plasticBagFee : 0;
   const total = subtotal + singleItemFee + plasticBagFee;
 
@@ -904,17 +904,17 @@ window.proceedCheckout = async () => {
 
   const subtotal = State.cart.reduce((sum, it) => sum + it.subtotal, 0);
   const totalQty = State.cart.reduce((sum, it) => sum + it.qty, 0);
+  const hasBundle = State.cart.some((it) => it.isBundle);
   const isKopken = (State.brand || State.currentBrand || 'kopken') === 'kopken';
   const firstItem = State.cart[0];
-  const firstPrice = firstItem ? (firstItem.price || 0) : 0;
   const firstNormalPrice = firstItem ? (firstItem.normalPrice || firstItem.outletPrice || 0) : 0;
 
-  const minNormal = State.fees.minNormalPrice || 17000;
-  const minWeb = State.fees.minWebPrice || 13000;
+  const exemptMin = State.fees.exemptNormalMin || 19000;
+  const exemptMax = State.fees.exemptNormalMax || 21000;
 
-  const isExempt = (firstNormalPrice >= minNormal) || (firstPrice >= minWeb);
+  const isExempt = (firstNormalPrice >= exemptMin && firstNormalPrice <= exemptMax);
 
-  const hasSingleItemFee = isKopken && totalQty === 1 && !isExempt;
+  const hasSingleItemFee = isKopken && !hasBundle && totalQty === 1 && !isExempt;
 
   const payload = {
     brand: State.brand,

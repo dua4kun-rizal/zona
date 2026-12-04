@@ -31,8 +31,8 @@ class CoffeeApi
             'fore'   => 'https://foreapi.swamptechnology.id',
             'tomoro' => 'https://tomoroapi.swamptechnology.id',
         ]);
-        $this->outletsTtl = (int) config('cache_ttl.outlets', 1800);
-        $this->stockTtl = (int) config('cache_ttl.menu', 20);
+        $this->outletsTtl = (int) config('cache_ttl.outlets', 60);
+        $this->stockTtl = (int) config('cache_ttl.menu', 0);
         $this->cacheDir = defined('CACHE_PATH') ? CACHE_PATH : sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'zonafitri_cache';
 
         if (!is_dir($this->cacheDir)) {
@@ -62,13 +62,14 @@ class CoffeeApi
     }
 
     /**
-     * Normalize outlet code aliases (e.g. Jombang outlet codes)
+     * Normalize outlet code aliases (e.g. Jombang typo alias KK.JMB.RKWHDHSYM -> KK.JBG.RKWHDHSYM)
      */
     public function normalizeOutletCode(string $brand, string $code): string
     {
         $code = trim($code);
         if ($brand === 'kopken') {
-            if ($code === 'KK.JMB.RKWHDHSYM' || $code === 'KK.JMB.RKWD.SYM' || stripos($code, 'JMB') !== false) {
+            $upper = strtoupper($code);
+            if ($upper === 'KK.JMB.RKWHDHSYM' || $upper === 'KK.JMB.RKWD.SYM') {
                 return 'KK.JBG.RKWHDHSYM';
             }
         }
@@ -110,45 +111,29 @@ class CoffeeApi
     {
         $brand = $this->normalizeBrand($brand);
         $query = trim((string) $query);
-        $cacheKey = "outlets_{$brand}_all";
+        $cacheKey = "outlets_v2_{$brand}_all";
 
-        // 1. Load full outlet list from container cache or live brand API
-        $allOutlets = $this->getCache($cacheKey, $this->outletsTtl);
+        // 1. Load outlet list from live brand API (or minimal directory cache when unfiltered)
+        $allOutlets = ($query === '' && $lat === null && $this->outletsTtl > 0)
+            ? $this->getCache($cacheKey, $this->outletsTtl)
+            : null;
+
         if ($allOutlets === null || empty($allOutlets['outlets'])) {
             $liveOutlets = $this->fetchOutletsFromApi($brand);
-            $masterOutlets = $this->getFallbackOutlets($brand);
-
-            $outletMap = [];
-            foreach ($masterOutlets as $o) {
-                $code = $o['code'] ?? $o['id'] ?? '';
-                if ($code) {
-                    $outletMap[$code] = $o;
-                }
-            }
-            foreach ($liveOutlets as $o) {
-                $code = $o['code'] ?? $o['id'] ?? '';
-                if ($code) {
-                    if (isset($outletMap[$code])) {
-                        $outletMap[$code] = array_merge($outletMap[$code], array_filter($o, fn($v) => $v !== null && $v !== ''));
-                    } else {
-                        $outletMap[$code] = $o;
-                    }
-                }
-            }
-
-            $mergedList = array_values($outletMap);
-            if (!empty($mergedList)) {
+            if (!empty($liveOutlets)) {
                 $allOutlets = [
                     'brand' => $brand,
-                    'outlets' => $mergedList,
-                    'source' => !empty($liveOutlets) ? 'live+snapshot' : 'snapshot',
+                    'outlets' => $liveOutlets,
+                    'source' => 'live',
                     'updatedAt' => date('c'),
                 ];
-                $this->setCache($cacheKey, $allOutlets);
+                if ($this->outletsTtl > 0) {
+                    $this->setCache($cacheKey, $allOutlets);
+                }
             }
         }
 
-        // 2. Fallback to local snapshot file if live API failed
+        // 2. Fallback to local snapshot ONLY if live API is unreachable / returns empty
         if (empty($allOutlets['outlets'])) {
             $fallback = $this->getFallbackOutlets($brand);
             $allOutlets = [
@@ -403,8 +388,20 @@ class CoffeeApi
                     ];
                 }
             } elseif ($brand === 'jiwa') {
-                $res = $this->httpRequest("{$apiBase}/api/store/all", ['limit' => 1000]);
+                $res = $this->httpRequest("{$apiBase}/api/store/all", ['page_size' => 100, 'page_index' => 1]);
                 $rawStores = $res['payload'] ?? [];
+                $pages = min(5, (int) ($res['pagination']['pages'] ?? 1));
+                if ($pages > 1) {
+                    $extraUrls = [];
+                    for ($p = 2; $p <= $pages; $p++) {
+                        $extraUrls[$p] = "{$apiBase}/api/store/all?" . http_build_query(['page_size' => 100, 'page_index' => $p]);
+                    }
+                    foreach ($this->httpRequestMulti($extraUrls) as $extraRes) {
+                        if (!empty($extraRes['payload']) && is_array($extraRes['payload'])) {
+                            $rawStores = array_merge($rawStores, $extraRes['payload']);
+                        }
+                    }
+                }
                 foreach ($rawStores as $s) {
                     $oid = (string) ($s['id_outlet'] ?? $s['outlet_code'] ?? '');
                     $name = $s['outlet_name'] ?? '';
@@ -424,8 +421,20 @@ class CoffeeApi
                     ];
                 }
             } elseif ($brand === 'fore') {
-                $res = $this->httpRequest("{$apiBase}/api/store/all", ['limit' => 1000]);
+                $res = $this->httpRequest("{$apiBase}/api/store/all", ['page_size' => 100, 'page_index' => 1]);
                 $rawStores = $res['payload'] ?? [];
+                $pages = min(10, (int) ($res['pagination']['pages'] ?? 1));
+                if ($pages > 1) {
+                    $extraUrls = [];
+                    for ($p = 2; $p <= $pages; $p++) {
+                        $extraUrls[$p] = "{$apiBase}/api/store/all?" . http_build_query(['page_size' => 100, 'page_index' => $p]);
+                    }
+                    foreach ($this->httpRequestMulti($extraUrls) as $extraRes) {
+                        if (!empty($extraRes['payload']) && is_array($extraRes['payload'])) {
+                            $rawStores = array_merge($rawStores, $extraRes['payload']);
+                        }
+                    }
+                }
                 foreach ($rawStores as $s) {
                     $code = $s['st_code'] ?? (string) ($s['st_id'] ?? '');
                     $name = $s['st_name'] ?? '';
@@ -502,74 +511,36 @@ class CoffeeApi
         }
 
         $safeOutlet = preg_replace('/[^A-Za-z0-9_-]/', '_', $outletCode);
-        $cacheKey = "menu_{$brand}_{$safeOutlet}";
+        $cacheKey = "menu_v4_{$brand}_{$safeOutlet}";
 
-        if ($forceRefresh) {
-            $this->deleteCache($cacheKey);
-            $cached = null;
-        } else {
-            $cached = $this->getCache($cacheKey, $this->stockTtl);
+        if ($this->stockTtl > 0) {
+            if ($forceRefresh) {
+                $this->deleteCache($cacheKey);
+            } else {
+                $cached = $this->getCache($cacheKey, $this->stockTtl);
+                if ($cached !== null) {
+                    return $cached;
+                }
+            }
         }
 
-        if ($cached !== null) {
-            return $cached;
-        }
-
-        // 1. Fetch live menu directly from brand API
+        // 1. Fetch 100% pure live menu directly from dedicated swamptechnology.id API
+        // Do NOT merge static master_menu or $mustHaveKeys so out-of-stock / uncarried outlet items stay 100% accurate.
         $liveMenu = $this->fetchMenuFromApi($brand, $outletCode);
-        $masterMenu = $this->getFallbackMenu($brand, $outletCode);
 
-        // 2. If live API failed, empty, or returns an incomplete fraction of items, merge with master catalog
+        // 2. Emergency fallback to local snapshot ONLY if live API is completely down / empty
         if (!$liveMenu || empty($liveMenu['items'])) {
-            $liveMenu = $masterMenu;
-        } elseif ($brand === 'tomoro' || ($masterMenu && !empty($masterMenu['items']) && count($liveMenu['items']) < (count($masterMenu['items']) * 0.7))) {
-            // Live API returned very few items or Tomoro partial sample; merge master items
-            $mergedItems = [];
-            $seenKeys = [];
-            foreach ($liveMenu['items'] as $li) {
-                $mergedItems[] = $li;
-                $seenKeys[$li['key']] = true;
-            }
-            foreach ($masterMenu['items'] ?? [] as $mi) {
-                if (!isset($seenKeys[$mi['key']])) {
-                    $mergedItems[] = $mi;
-                    $seenKeys[$mi['key']] = true;
-                }
-            }
-            $liveMenu['items'] = $mergedItems;
-
-            if ($brand !== 'tomoro') {
-                $liveCatNames = array_map(fn($c) => strtolower($c['name'] ?? ''), $liveMenu['categories'] ?? []);
-                foreach ($masterMenu['categories'] ?? [] as $mc) {
-                    if (!in_array(strtolower($mc['name'] ?? ''), $liveCatNames, true)) {
-                        $liveMenu['categories'][] = $mc;
-                    }
-                }
-            }
-        }
-
-        // Always ensure essential master items (such as newest seasonal items and fixed rotis) are merged if missing from live API
-        if ($masterMenu && !empty($masterMenu['items'])) {
-            $liveKeys = [];
-            foreach ($liveMenu['items'] as $li) {
-                $liveKeys[$li['key']] = true;
-            }
-            $mustHaveKeys = [
-                'bluebericano', 'strawbericano', 'creamycheesecakelatte',
-                'strawberrycheesecakefrappe', 'blueberrycheesecakefrappe', 'cheesecreamlongbread',
-                'roticoklatklasik', 'rotisusumanis'
-            ];
-            foreach ($masterMenu['items'] as $mi) {
-                if (in_array($mi['key'], $mustHaveKeys, true) && !isset($liveKeys[$mi['key']])) {
-                    $liveMenu['items'][] = $mi;
-                    $liveKeys[$mi['key']] = true;
-                }
-            }
+            $liveMenu = $this->getFallbackMenu($brand, $outletCode);
+        } else {
+            $liveMenu['source'] = 'live';
+            $liveMenu['live'] = true;
         }
 
         if ($liveMenu && !empty($liveMenu['items'])) {
             $result = $this->formatMenuStats($liveMenu, $brand, $outletCode);
-            $this->setCache($cacheKey, $result);
+            if ($this->stockTtl > 0 && !empty($result['live'])) {
+                $this->setCache($cacheKey, $result);
+            }
             return $result;
         }
 
@@ -597,9 +568,8 @@ class CoffeeApi
                 $groups = $res['data']['menu_groups'] ?? [];
                 if (empty($groups)) return null;
 
-                $items = [];
+                $itemsByKey = [];
                 $categories = [];
-                $seenKeys = [];
 
                 foreach ($groups as $g) {
                     $gname = $g['group_name'] ?? 'Menu';
@@ -609,15 +579,22 @@ class CoffeeApi
                     foreach ($g['menu_products'] ?? [] as $p) {
                         $name = $p['name'] ?? '';
                         $key = $this->slugify($name);
-                        if (isset($seenKeys[$key])) continue;
-                        $seenKeys[$key] = true;
-
                         $origPrice = (int) ($p['orig_price'] ?? $p['price'] ?? 0);
                         $price = (int) ($p['price'] ?? $origPrice);
                         $isSoldOut = !empty($p['is_sold_out']);
+
+                        if (isset($itemsByKey[$key])) {
+                            // If a product appears in multiple groups (e.g. Baru! & Kenangan Frappe), preserve sold-out if any marks it sold out
+                            if ($isSoldOut) {
+                                $itemsByKey[$key]['isSoldOut'] = true;
+                            }
+                            $catItems[] = $key;
+                            continue;
+                        }
+
                         $isFood = $this->isFoodItem($name, $gname);
 
-                        $items[] = [
+                        $itemsByKey[$key] = [
                             'key' => $key,
                             'id' => (string) ($p['id'] ?? $key),
                             'code' => (string) ($p['product_code'] ?? $p['id'] ?? $key),
@@ -646,10 +623,11 @@ class CoffeeApi
                             'id' => $catId,
                             'name' => $gname,
                             'kind' => 'item',
-                            'items' => $catItems,
+                            'items' => array_values(array_unique($catItems)),
                         ];
                     }
                 }
+                $items = array_values($itemsByKey);
 
                 return [
                     'brand' => 'kopken',
@@ -750,7 +728,8 @@ class CoffeeApi
                         'normalPrice' => $origPrice,
                         'price' => $price,
                         'img' => $p['image_url'] ?? $p['pd_img'] ?? '',
-                        'isSoldOut' => strtolower((string)($p['stpd_status'] ?? $p['pd_status'] ?? 'active')) !== 'active',
+                        'isSoldOut' => (strtolower((string)($p['stpd_status'] ?? 'active')) !== 'active')
+                            || (strtolower((string)($p['pd_status'] ?? 'active')) !== 'active'),
                         'isFood' => $isFood,
                         'desc' => $p['pd_desc'] ?? '',
                         'options' => $isFood ? [] : [
@@ -1006,9 +985,10 @@ class CoffeeApi
             $removedKeys = [];
             $filteredItems = [];
             $legacyPromos = [
-                'freeupsizelarge', 'buy2disc25', 'buy2disc20', '2kkmhanya29rban', '3rotidiscount15', 'beli3hanya47rb',
-                'bundleeverydaycollectionlidtumbler', 'peka1', 'peka2', '2sweettoasts', '2savorytoasts',
-                'pahe1', 'pahe2', 'pahe3'
+                'freeupsizelarge', 'buy2disc25', 'buy2disc20', 'buy2disc30', 'supersaleduobuy2disc30',
+                '2kkmhanya29rban', '3rotidiscount15', '3rotidisc15', 'beli3hanya47rb',
+                'bundleeverydaycollectionlidtumbler', 'blackarenbundle', 'peka1', 'peka2',
+                '2sweettoasts', '2savorytoasts', 'pahe1', 'pahe2', 'pahe3'
             ];
 
             foreach ($menuData['items'] as $it) {
@@ -1016,11 +996,16 @@ class CoffeeApi
                 $itName = strtolower(trim((string)($it['name'] ?? '')));
                 $itKey = strtolower(trim((string)($it['key'] ?? '')));
 
-                // Remove brand-internal promo combos (e.g. Buy 2 Disc 25%, 3 Roti Disc 15%) so only our 3 official Bundling packages remain
+                // Remove brand-internal promo combos (e.g. Buy 2 Disc 25%, Buy 2 Disc 20%, 3 Roti Disc 15%) so only our 3 official Bundling packages remain
                 $isLegacyPromo = in_array($itKey, $legacyPromos, true)
+                    || str_contains($itKey, 'buy2')
+                    || str_contains($itKey, 'disc25')
+                    || str_contains($itKey, 'disc20')
+                    || str_contains($itKey, 'disc30')
                     || (empty($it['isBundle']) && (
                         str_contains($itCat, 'promo') || str_contains($itCat, 'combo')
-                        || preg_match('/buy\s*\d|disc\b|discount|diskon|paket|bundle|beli\s*\d|hemat|peka|pahe/i', $itName)
+                        || preg_match('/buy\s*\d|disc(?:\b|\s*\d|%)|discount|diskon|paket|bundle|beli\s*\d|hemat|peka|pahe|super\s*sale|free\s*upsize|hanya\s*\d+\s*rb/i', $itName)
+                        || preg_match('/buy\d|disc\d|diskon|peka\d|pahe\d/i', $itKey)
                     ));
 
                 $isTumblrLiteran = str_contains($itName, 'seliter')
@@ -1465,18 +1450,18 @@ class CoffeeApi
             // Gausah ada jumbo untuk semua menu
             unset($item['jumboPrice'], $item['jumboNormal'], $item['jumboOutletPrice']);
 
-            // Bundling eligibility (Kopken)
+            // Bundling eligibility (Kopken - updated cap <= 20000 for APK price increase)
             $isExcludedFromBundling = (bool) preg_match('/avocado|oreo|dutch|frappe|1\s*l|liter/i', ($item['name'] ?? '') . ' ' . $key);
             $base1719Keys = [
-                'kopikenanganmantan', 'spanishlatte', 'pistachioarenlatte', 'bananaamericano', 
-                'bluberiamericano', 'blueberryamericano', 'americano', 'taromilk', 'tarocloudmilktea', 
+                'kopikenanganmantan', 'spanishlatte', 'pistachioarenlatte', 'butterscotcharenlatte', 'bananaamericano',
+                'bluberiamericano', 'blueberryamericano', 'americano', 'taromilk', 'tarocloudmilktea',
                 'ogthaitea', 'earlgreytea', 'earlgreymilktea', 'lemonblacktea', 'freshlemonade',
-                'classicpeanutbutterpanini', 'triplecheesebagel', 'doublechocobagel', 'wahyusapitoast', 
-                'oboycoffeetoast', 'chocolatecroissant', 'sweethoneysoftbakedcookie', 
+                'classicpeanutbutterpanini', 'triplecheesebagel', 'doublechocobagel', 'adamayamtoast', 'wahyusapitoast',
+                'oboycoffeetoast', 'chocolatecroissant', 'sweethoneysoftbakedcookie',
                 'oatmealraisinsoftbakedcookie', 'friendchipcookie', 'saltbreadabon'
             ];
 
-            if ($brand === 'kopken' && !$isExcludedFromBundling && (($outletPrice >= 16000 && $outletPrice <= 19500) || in_array($key, $base1719Keys, true))) {
+            if ($brand === 'kopken' && !$isExcludedFromBundling && (($outletPrice >= 16000 && $outletPrice <= 20000) || in_array($key, $base1719Keys, true))) {
                 $candItem = [
                     'key' => $key,
                     'name' => $item['name'],
@@ -1492,9 +1477,9 @@ class CoffeeApi
                 if (!$isFood) $candidates1719Drinks[] = $candItem;
             }
 
-            // Bundling Large 2 (Rp32.000)
+            // Bundling Large 2 (Rp34.000)
             if ($brand === 'kopken' && !$isFood && !preg_match('/baby|cino|black\s*aren|kopsu.*black|avocado|oreo|dutch|frappe|1\s*l|liter/i', ($item['name'] ?? '') . ' ' . $key)) {
-                if (($outletPrice >= 18000 && $outletPrice <= 19500) || in_array($key, ['kopikenanganmantan', 'spanishlatte', 'pistachioarenlatte', 'bananaamericano', 'bluberiamericano'], true)) {
+                if (($outletPrice >= 18000 && $outletPrice <= 20000) || in_array($key, ['kopikenanganmantan', 'spanishlatte', 'pistachioarenlatte', 'butterscotcharenlatte', 'bananaamericano', 'bluberiamericano'], true)) {
                     $largeOpt = $item['options'] ?? [];
                     $largeOpt['sizes'] = ['Large'];
                     $candidates19Drinks[] = [
@@ -1505,7 +1490,7 @@ class CoffeeApi
                         'isSoldOut' => $isSoldOut,
                         'outletPrice' => $outletPrice,
                         'largeOutletPrice' => $outletPrice + 6000,
-                        'bundlePrice' => 16000,
+                        'bundlePrice' => 17000,
                         'premium' => 0,
                         'options' => $largeOpt,
                     ];
@@ -1544,14 +1529,14 @@ class CoffeeApi
                     $lOpt = $cd['options'] ?? [];
                     $lOpt['sizes'] = ['Large'];
                     $cd['options'] = $lOpt;
-                    $cd['bundlePrice'] = 16000;
+                    $cd['bundlePrice'] = 17000;
                     $candidates19Drinks[] = $cd;
                 }
             }
 
             $bundleItems = [];
 
-            // Bundle 1: 4 Pcs (2 Minuman + 2 Roti) - Rp35.000
+            // Bundle 1: 4 Pcs (2 Minuman + 2 Roti) - Rp37.000
             if (!empty($candidates1719Drinks) || !empty($candidates1719)) {
                 $candList = !empty($candidates1719Drinks) ? $candidates1719Drinks : $candidates1719;
                 $bundleItems[] = [
@@ -1559,54 +1544,54 @@ class CoffeeApi
                     'id' => 'zf-b-4pcs-35k',
                     'name' => 'Paket 2 Roti + 2 Minuman (Bundling 4 Pcs)',
                     'category' => 'Promo & Combo',
-                    'price' => 35000,
+                    'price' => 37000,
                     'normalPrice' => 58000,
                     'outletPrice' => 58000,
                     'img' => '/img/bundling-4pcs-35k.png',
-                    'desc' => 'Bebas pilih 2 minuman reguler (menu 17k–19k) + 2 Roti Coklat Klasik (Total 4 item).',
+                    'desc' => 'Bebas pilih 2 minuman reguler (menu 17k–20k) + 2 Roti Coklat Klasik (Total 4 item).',
                     'isSoldOut' => count(array_filter($candList, fn($c) => !$c['isSoldOut'])) < 2,
                     'isBundle' => true,
                     'slots' => 2,
                     'bundleSlots' => 2,
                     'fixedItems' => ['2 Roti Coklat Klasik'],
-                    'bundlePricePerSlot' => 17500,
+                    'bundlePricePerSlot' => 18500,
                     'candidates' => $candList,
                     'tag' => '4 Pcs',
                     'group' => 'Bundling 4 Pcs (2 Minuman + 2 Roti)',
                 ];
             }
 
-            // Bundle 2: 3 Menu (Reguler / Food) - Rp35.000
+            // Bundle 2: 3 Menu (Reguler / Food) - Rp37.000
             if (!empty($candidates1719)) {
                 $bundleItems[] = [
                     'key' => 'zf-b-3-35k',
                     'id' => 'zf-b-3-35k',
                     'name' => 'Paket 3 Menu Bebas Pilih (Reguler / Food)',
                     'category' => 'Promo & Combo',
-                    'price' => 35000,
+                    'price' => 37000,
                     'normalPrice' => 57000,
                     'outletPrice' => 57000,
                     'img' => '/img/bundling-3-cup-reguler.png',
-                    'desc' => 'Bebas pilih 3 item (minuman reguler atau food / roti) dari menu harga outlet Rp 17.000 - Rp 19.000.',
+                    'desc' => 'Bebas pilih 3 item (minuman reguler atau food / roti) dari menu harga outlet Rp 17.000 - Rp 20.000.',
                     'isSoldOut' => count(array_filter($candidates1719, fn($c) => !$c['isSoldOut'])) < 3,
                     'isBundle' => true,
                     'slots' => 3,
                     'bundleSlots' => 3,
-                    'bundlePricePerSlot' => 35000 / 3,
+                    'bundlePricePerSlot' => 37000 / 3,
                     'candidates' => $candidates1719,
-                    'tag' => 'Hemat Rp 22.000',
+                    'tag' => 'Hemat Rp 20.000',
                     'group' => 'Bundling 3 (Food & Drinks)',
                 ];
             }
 
-            // Bundle 3: Large 2 - Rp32.000
+            // Bundle 3: Large 2 - Rp34.000
             if (!empty($candidates19Drinks)) {
                 $bundleItems[] = [
                     'key' => 'zf-b-large2-32k',
                     'id' => 'zf-b-large2-32k',
                     'name' => 'Paket 2 Cup Large Bebas Pilih',
                     'category' => 'Promo & Combo',
-                    'price' => 32000,
+                    'price' => 34000,
                     'normalPrice' => 50000,
                     'outletPrice' => 50000,
                     'img' => '/img/bundling-2-cup-large.png',
@@ -1616,9 +1601,9 @@ class CoffeeApi
                     'slots' => 2,
                     'bundleSlots' => 2,
                     'size' => 'Large',
-                    'bundlePricePerSlot' => 16000,
+                    'bundlePricePerSlot' => 17000,
                     'candidates' => $candidates19Drinks,
-                    'tag' => 'Hemat Rp 18.000',
+                    'tag' => 'Hemat Rp 16.000',
                     'group' => 'Bundling 2 Large',
                 ];
             }
@@ -1667,7 +1652,7 @@ class CoffeeApi
         }
 
         if (!$matchedItem) {
-            return ['isSoldOut' => false, 'groups' => [], 'prices' => []];
+            return ['isSoldOut' => true, 'notCarried' => true, 'groups' => [], 'prices' => []];
         }
 
         $basePrice = (int) ($matchedItem['price'] ?? 0);
@@ -1918,11 +1903,15 @@ class CoffeeApi
 
         $items = $data['items'] ?? [];
         $totalQty = 0;
+        $hasBundle = false;
         $calcSubtotal = 0;
         $firstItemPrice = 0;
         $firstItemNormalPrice = 0;
         foreach ($items as $idx => $it) {
             $qty = (int) ($it['qty'] ?? 1);
+            if (!empty($it['isBundle'])) {
+                $hasBundle = true;
+            }
             $price = (float) ($it['price'] ?? 0);
             $normalPrice = (float) ($it['normalPrice'] ?? $it['outletPrice'] ?? 0);
             $totalQty += $qty;
@@ -1935,18 +1924,18 @@ class CoffeeApi
         $subtotal = (float) ($data['subtotal'] ?? $calcSubtotal);
 
         $brand = $this->normalizeBrand($data['brand'] ?? 'kopken');
-        // Single cup fee (+1.000) only applies to Kopi Kenangan ('kopken'). Tomoro, Fore, Jiwa have fee = 0!
-        if ($brand !== 'kopken') {
+        // Single cup fee (+1.000) only applies to Kopi Kenangan ('kopken'). Tomoro, Fore, Jiwa & bundles have fee = 0!
+        if ($brand !== 'kopken' || $hasBundle) {
             $hasSingleItemFee = false;
             $singleItemFee = 0;
         } else {
             $singleItemFeeConfig = (int) config('fees.single_item_fee', 1000);
-            // Client revision: Pembelian 1 cup +1.000 HANYA jika harga asli di bawah 17.000 DAN harga web di bawah 13.000.
-            // Menu dengan harga asli >= 17.000 ATAU harga web >= 13.000 bebas biaya tambahan (+0).
-            $minNormalPrice = (int) config('fees.min_normal_price', 17000);
-            $minWebPrice = (int) config('fees.min_web_price', 13000);
+            // Client revision: Pembelian 1 cup +1.000 di semua menu Kopken KECUALI harga asli 19.000 - 21.000.
+            // Harga asli < 19.000 atau > 21.000 kena fee +1.000.
+            $exemptNormalMin = (int) config('fees.exempt_normal_min', 19000);
+            $exemptNormalMax = (int) config('fees.exempt_normal_max', 21000);
 
-            $isExempt = ($firstItemNormalPrice >= $minNormalPrice) || ($firstItemPrice >= $minWebPrice);
+            $isExempt = ($firstItemNormalPrice >= $exemptNormalMin && $firstItemNormalPrice <= $exemptNormalMax);
 
             $hasSingleItemFee = ($totalQty === 1 && !$isExempt);
             $singleItemFee = isset($data['fee']) ? (float)$data['fee'] : ($hasSingleItemFee ? $singleItemFeeConfig : 0);
@@ -2063,6 +2052,53 @@ class CoffeeApi
             'waUrl' => $waUrl,
             'waMessage' => $waMessage,
         ];
+    }
+
+    /**
+     * Parallel cURL HTTP GET requests
+     */
+    protected function httpRequestMulti(array $urls): array
+    {
+        if (empty($urls) || !function_exists('curl_multi_init')) {
+            return [];
+        }
+        $timeout = (int) config('api_timeout', 11);
+        $userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+        $mh = curl_multi_init();
+        $handles = [];
+        foreach ($urls as $k => $url) {
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($ch, CURLOPT_USERAGENT, $userAgent);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept: application/json, text/plain, */*']);
+            curl_multi_add_handle($mh, $ch);
+            $handles[$k] = $ch;
+        }
+        $running = null;
+        do {
+            curl_multi_exec($mh, $running);
+            curl_multi_select($mh);
+        } while ($running > 0);
+        $results = [];
+        foreach ($handles as $k => $ch) {
+            $resp = curl_multi_getcontent($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+            if ($resp !== false && $httpCode >= 200 && $httpCode < 300) {
+                $decoded = json_decode($resp, true);
+                if (is_array($decoded)) {
+                    $results[$k] = $decoded;
+                }
+            }
+        }
+        curl_multi_close($mh);
+        return $results;
     }
 
     /**
@@ -2191,7 +2227,7 @@ class CoffeeApi
             if (is_array($json) && !empty($json['items'])) {
                 $json['outletCode'] = $outletCode;
                 $json['source'] = 'snapshot';
-                $json['live'] = true;
+                $json['live'] = false;
                 return $json;
             }
         }

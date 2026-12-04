@@ -106,18 +106,17 @@ export function calcFee(cart, rule = {}) {
     return (Number(rule.perItem) || 0) * nonBundleQty;
   }
 
-  // Client revision: Pembelian 1 cup +1.000 HANYA jika harga asli di bawah 17.000 DAN harga web di bawah 13.000.
-  // Menu dengan harga asli >= 17.000 ATAU harga web >= 13.000 bebas biaya (+0).
+  // Client revision: Pembelian 1 cup +1.000 di semua menu Kopken KECUALI harga asli 19.000 - 21.000.
+  // Harga asli < 19.000 atau > 21.000 dikenakan fee +1.000.
   if (totalQty === 1) {
     const single = cart.find((i) => !i.isBundle) || cart[0];
     if (single) {
-      const price = Number(single.price) || Number(single.basePrice) || 0;
       const normalPrice = Number(single.normalPrice) || Number(single.outletPrice) || 0;
 
-      const minNormal = rule.minNormalPrice != null ? Number(rule.minNormalPrice) : (rule.exemptOrigMin != null ? Number(rule.exemptOrigMin) : 17000);
-      const minWeb = rule.minWebPrice != null ? Number(rule.minWebPrice) : (rule.exemptWebMin != null ? Number(rule.exemptWebMin) : (rule.exemptMin != null ? Number(rule.exemptMin) : 13000));
+      const exemptMin = rule.exemptNormalMin != null ? Number(rule.exemptNormalMin) : 19000;
+      const exemptMax = rule.exemptNormalMax != null ? Number(rule.exemptNormalMax) : 21000;
 
-      const isExempt = (normalPrice >= minNormal) || (price >= minWeb);
+      const isExempt = normalPrice >= exemptMin && normalPrice <= exemptMax;
 
       if (isExempt) {
         return 0;
